@@ -1,30 +1,78 @@
 # bash-streamlit-dashboard-demo
 
-A single Bash script (`.sh`) that automates setting up, creating, and launching an interactive **Student Performance Dashboard** using Streamlit.
+Automate setting up, creating, and launching an interactive **Student Performance Dashboard** with a single Bash script (`.sh`).
 
 ## Dashboard Preview
 
-![Student Performance Dashboard](dashboard-preview.png)
+![Student Performance Dashboard](dashboard-preview.jpg)
 
-*Example preview showing student scores for Maths and History with an interactive bar chart.*
+*Example preview of Dashboard.*
+
+---
+
+## Project Structure
+
+```text
+bash-streamlit-dashboard-demo/
+├── dashboard-preview.jpg
+├── README.md
+└── student_dashboard.sh
+```
+
+`student_dashboard.sh` creates `app.py` (and a virtual environment .venv) and installs pandas and streamlit automatically when you run it.
+Steps inside the .sh file are as follows:
+step 1: Creates a 'StudentDashboard' directory
+step 2: Installs uv, creates .venv and install necessary libraries
+step 3: Creates dashboard using python script
+step 4: Runs the `app.py` file
 
 ---
 
 ## Prerequisites
 
-Make sure you have the following installed before running the script:
 - **Python 3.x** (`python3` or `python`)
-- **pip** (usually comes with Python)
-- **Bash shell** (built-in on Linux/macOS; use **Git Bash** or **WSL** on Windows)
+- **pip**
+- **Bash shell** (built-in on Linux/macOS; **Git Bash** or **WSL** on Windows)
 
 ---
 
-## How to Run the `.sh` Script
-
-Replace `setup.sh` below with the actual name of your Bash file.
+## Run Commands by OS
 
 ### Linux / macOS
-1. Open your terminal in the project folder.
-2. Give the script permission to run:
-   ```bash
-   chmod +x setup.sh
+
+```bash
+chmod +x student_dashboard.sh
+./setup.sh
+```
+
+### Windows — Git Bash (Recommended)
+
+Open **Git Bash** in the project folder:
+
+```bash
+bash student_dashboard.sh
+```
+
+### Windows — WSL
+
+Open your WSL terminal in the project folder:
+
+```bash
+chmod +x student_dashboard.sh
+./setup.sh
+```
+
+### Windows — PowerShell / CMD (Fallback via Git Bash or WSL)
+
+PowerShell and CMD do not execute `.sh` files natively. Call Git Bash or WSL directly:
+
+```powershell
+& "C:\Program Files\Git\bin\bash.exe" ./student_dashboard.sh
+```
+
+---
+
+## Stop & Troubleshooting
+
+- **Stop the server:** Press `Ctrl + C` in the terminal.
+- **Port 8501 in use:** Run `streamlit run app.py --server.port 8502`.
