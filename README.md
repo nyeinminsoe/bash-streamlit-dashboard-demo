@@ -66,7 +66,8 @@ PowerShell and CMD do not execute `.sh` files natively. Call Git Bash or WSL dir
 ```
 ---
 ## Complete `student_dashboard.sh`
-
+<details>
+<summary>View <code>student_dashboard.sh</code> (click to expand)</summary>
 ```bash
 #!/bin/bash
 
