@@ -48,9 +48,6 @@ df.to_csv("students.csv", index=False)
 st.write("## Student Performance Dashboard")
 st.caption("**Nyein Min Soe** · Parami University · Operating Systems and Network · `nminnsoe@gmail.com`")
 
-m1, m2, m3 = st.columns(3)
-m1.metric("Overall Average", f"{df[["Maths", "History"]].mean(axis=1).round(1)}")
-
 col1, col2 = st.columns([1, 2])
 
 with col1:	
