@@ -1,12 +1,33 @@
 #!/bin/bash
 
+set -e
+
 # Create project folder
 mkdir -p ~/StudentDashboard
 cd ~/StudentDashboard
 
-# environment and install libraries
-uv venv
-uv pip install --python .venv/bin/python streamlit pandas
+# check and install uv
+if ! command -v uv >/dev/null 2>&1; then
+	echo "uv not found. Installing uv."
+	curl -LsSf https://astral.sh/uv/install.sh | sh
+	export PATH="$HOME/.local/bin:$PATH"
+fi
+
+# environment
+if [ ! -d ".venv" ]; then
+	echo "Creating virtual environment."
+	uv venv
+else
+	echo "'.venv' exists. Skipping creation"
+fi
+
+# libraries
+if ! .venv/bin/python -c "import streamlit, pandas" >/dev/null 2>&1; then
+	echo "Installing libraries."
+	uv pip install --python .venv/bin/python streamlit pandas
+else
+	echo "libraries already installed."
+fi
 
 # dashboard
 cat > app.py <<'PY'
@@ -23,9 +44,12 @@ data = {
 df = pd.DataFrame(data)
 df.to_csv("students.csv", index=False)
 
-# Show dashboard
+#  dashboard
 st.write("## Student Performance Dashboard")
 st.caption("**Nyein Min Soe** · Parami University · Operating Systems and Network · `nminnsoe@gmail.com`")
+
+m1, m2, m3 = st.columns(3)
+m1.metric("Overall Average", f"{df[["Maths", "History"]].mean(axis=1).round(1)}")
 
 col1, col2 = st.columns([1, 2])
 
@@ -45,9 +69,9 @@ with col2:
 	choice = st.radio("Select an option", ["Both", "Maths", "History"], horizontal=True)
 
 	if choice == "Both":
-			st.bar_chart(df, x="Name", y=["Maths", "History"], stack=False, height=300)
+			st.bar_chart(df, x="Name", y=["Maths", "History"], stack=False, height=320)
 	else:
-			st.bar_chart(df, x="Name", y=choice, height=300)
+			st.bar_chart(df, x="Name", y=choice, height=320)
 PY
 
 # Run the dashboard
